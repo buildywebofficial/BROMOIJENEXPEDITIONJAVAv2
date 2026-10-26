@@ -52,7 +52,7 @@
         $seoTitle = $siteName;
         $seoDesc = $settings['default_meta_description'] ?? 'Book private tours to Mount Bromo, Ijen Crater & Tumpak Sewu from $50/person. Trusted by 500+ travelers. Free hotel pickup in East Java & Bali.';
         $seoKeywords = '';
-        $seoImage = !empty($defaultOg) ? \Illuminate\Support\Facades\Storage::url($defaultOg) : '';
+        $seoImage = !empty($defaultOg) ? url(\Illuminate\Support\Facades\Storage::url($defaultOg)) : '';
         $seoCanonical = url()->current();
         $seoOgType = 'website';
     @endphp
@@ -64,7 +64,7 @@
                 $seoTitle = ($seo->meta_title ? $seo->meta_title . ' | ' : '') . $siteName;
                 $seoDesc = $seo->meta_description ?: $seoDesc;
                 $seoKeywords = $seo->meta_keywords ?? '';
-                if(!empty($seo->og_image)) $seoImage = \Illuminate\Support\Facades\Storage::url($seo->og_image);
+                if(!empty($seo->og_image)) $seoImage = url(\Illuminate\Support\Facades\Storage::url($seo->og_image));
                 if(!empty($seo->canonical_url)) $seoCanonical = $seo->canonical_url;
                 $seoOgType = $seo->og_type ?? 'website';
             @endphp
@@ -173,11 +173,8 @@
         {!! $headerCode !!}
     @endif
 
-    {{-- Fonts (non-render-blocking with font-display: swap) --}}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Just+Another+Hand&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Just+Another+Hand&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    {{-- Fonts (SELF-HOSTED: zero dependency on fonts.googleapis.com/fonts.gstatic.com — blocked in mainland China) --}}
+    <link rel="stylesheet" href="{{ asset('fonts/fonts.css') }}">
 
     {{-- Vite Build (CSS + JS bundled - MUCH faster than CDN) --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])

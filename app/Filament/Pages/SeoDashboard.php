@@ -91,13 +91,13 @@ class SeoDashboard extends Page
         $pages = \App\Models\Page::all();
         foreach ($pages as $page) {
             if ($page->slug === 'home') continue;
-            $urls[] = ['loc' => $baseUrl . '/' . $page->slug, 'priority' => '0.7', 'changefreq' => 'monthly'];
+            $urls[] = ['loc' => $baseUrl . '/' . $page->slug, 'priority' => '0.7', 'changefreq' => 'monthly', 'lastmod' => $page->updated_at?->toDateString()];
         }
 
         // Destinations
         $destinations = \App\Models\Destination::all();
         foreach ($destinations as $dest) {
-            $urls[] = ['loc' => $baseUrl . '/destinations/' . $dest->slug, 'priority' => '0.8', 'changefreq' => 'weekly'];
+            $urls[] = ['loc' => $baseUrl . '/destinations/' . $dest->slug, 'priority' => '0.8', 'changefreq' => 'weekly', 'lastmod' => $dest->updated_at?->toDateString()];
         }
 
         // Package categories
@@ -109,13 +109,13 @@ class SeoDashboard extends Page
         // Individual packages
         $packages = \App\Models\Package::where('status', 'published')->get();
         foreach ($packages as $pkg) {
-            $urls[] = ['loc' => $baseUrl . '/packages/' . $pkg->slug, 'priority' => '0.8', 'changefreq' => 'weekly'];
+            $urls[] = ['loc' => $baseUrl . '/packages/' . $pkg->slug, 'priority' => '0.8', 'changefreq' => 'weekly', 'lastmod' => $pkg->updated_at?->toDateString()];
         }
 
         // Published blogs
         $blogs = \App\Models\Blog::where('status', 'published')->get();
         foreach ($blogs as $blog) {
-            $urls[] = ['loc' => $baseUrl . '/blogs/' . $blog->slug, 'priority' => '0.7', 'changefreq' => 'monthly'];
+            $urls[] = ['loc' => $baseUrl . '/blogs/' . $blog->slug, 'priority' => '0.7', 'changefreq' => 'monthly', 'lastmod' => $blog->updated_at?->toDateString()];
         }
 
         // Generate XML
@@ -124,7 +124,7 @@ class SeoDashboard extends Page
         foreach ($urls as $entry) {
             $xml .= '  <url>' . "\n";
             $xml .= '    <loc>' . htmlspecialchars($entry['loc']) . '</loc>' . "\n";
-            $xml .= '    <lastmod>' . $today . '</lastmod>' . "\n";
+            $xml .= '    <lastmod>' . ($entry['lastmod'] ?? $today) . '</lastmod>' . "\n";
             $xml .= '    <changefreq>' . $entry['changefreq'] . '</changefreq>' . "\n";
             $xml .= '    <priority>' . $entry['priority'] . '</priority>' . "\n";
             $xml .= '  </url>' . "\n";

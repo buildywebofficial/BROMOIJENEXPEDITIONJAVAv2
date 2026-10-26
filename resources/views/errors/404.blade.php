@@ -6,9 +6,7 @@
     <title>Page Not Found | Bromo Ijen Expedition Java</title>
     <meta name="robots" content="noindex, nofollow">
     @vite(['resources/css/app.css'])
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Just+Another+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/fonts/fonts.css">
 </head>
 <body class="font-sans antialiased bg-brand-dark text-white min-h-screen flex items-center justify-center">
     <div class="text-center px-6 py-20 max-w-xl mx-auto">
