@@ -1,8 +1,8 @@
 <?php
     $seo = new \App\Models\SeoMetadata([
-        'meta_title' => 'Customer Reviews | Bromo Ijen Expedition Java',
+        'meta_title' => 'Customer Reviews',
         'meta_description' => 'Read honest reviews from travelers who experienced our Bromo, Ijen Crater, and Tumpak Sewu tours. Rated ' . ($stats['average'] ?? '5') . '/5 by ' . ($stats['total'] ?? '0') . '+ happy adventurers.',
-        'og_title' => 'Customer Reviews | Bromo Ijen Expedition Java',
+        'og_title' => 'Customer Reviews',
         'og_description' => 'See what our customers say about their adventure with Bromo Ijen Expedition Java. ' . ($stats['total'] ?? '0') . ' reviews, ' . ($stats['average'] ?? '5') . ' average rating.',
     ]);
 ?>

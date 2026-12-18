@@ -18,7 +18,12 @@ class BlogController extends Controller
             ->orderBy('published_at', 'desc')
             ->paginate(9);
 
-        return view('pages.blogs.index', compact('blogs'));
+        $seo = new \App\Models\SeoMetadata([
+            'meta_title' => 'Travel Blog',
+            'meta_description' => 'Travel stories, guides, and photography tips from Mount Bromo, Ijen Crater, and Tumpak Sewu. Expert insights from our experienced guides.',
+        ]);
+
+        return view('pages.blogs.index', compact('blogs', 'seo'));
     }
 
     /**

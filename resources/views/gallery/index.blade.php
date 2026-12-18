@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout :seo="$seo ?? null">
     {{-- Hero Section --}}
     @php $heroImg = \App\Models\Setting::where('key', 'hero_image_gallery')->value('value'); @endphp
     <div class="relative pt-24 pb-12 md:pt-32 md:pb-20 lg:pt-48 lg:pb-32 overflow-hidden">

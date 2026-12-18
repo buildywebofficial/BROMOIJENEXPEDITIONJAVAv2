@@ -72,6 +72,27 @@
         }
     }
     </script>
+    {{-- FAQPage Schema --}}
+    @if(count($package->faqs ?? []) > 0)
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            @foreach($package->faqs as $faq)
+            {
+                "@type": "Question",
+                "name": "{{ e($faq['question'] ?? '') }}",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "{{ e($faq['answer'] ?? '') }}"
+                }
+            }@if(!$loop->last),@endif
+            @endforeach
+        ]
+    }
+    </script>
+    @endif
     @endpush
 
     <div class="pt-24 pb-12 md:pt-32 md:pb-16 container mx-auto px-4 md:px-12 lg:px-20 font-sans text-slate-600">

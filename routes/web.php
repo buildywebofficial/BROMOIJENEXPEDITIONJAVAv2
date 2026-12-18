@@ -84,7 +84,12 @@ Route::get('/gallery', function () {
         ->distinct()
         ->whereNotNull('category')
         ->pluck('category');
-    return view('gallery.index', compact('images', 'categories'));
+    $seo = new \App\Models\SeoMetadata([
+        'meta_title' => 'Photo Gallery',
+        'meta_description' => 'Explore breathtaking moments captured during our expeditions to Mount Bromo, Ijen Crater, Tumpak Sewu, and Bali.',
+    ]);
+
+    return view('gallery.index', compact('images', 'categories', 'seo'));
 })->name('gallery.index');
 
 // Gallery API for infinite scroll
